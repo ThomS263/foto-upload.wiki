@@ -1,0 +1,58 @@
+# Bedienung
+
+## Für Gäste
+
+1. QR-Code auf der Startseite scannen (oder von der Verwaltung einen Albumlink erhalten).
+2. Albumpasswort eingeben, sofern kein Gästelink ohne Passwort aktiv ist.
+3. **Fotos auswählen** verwenden: Bilder und Videos aus der Mediathek oder direkt mit der Kamera aufnehmen. Mehrere Dateien sind möglich. Ein optionales Feld erfasst den Namen des Gastes; der Name wird in der Galerie und im ZIP als Ordnername verwendet.
+4. Nach Abschluss erscheinen die Dateien in der Galerie. Große Dateien werden in Blöcken gesendet; bei Abbruch genügt es, dieselbe Datei im selben Browser innerhalb von 24 Stunden erneut auszuwählen.
+
+In der Galerie lassen sich Dateien nach Dateiname oder Gast durchsuchen, nach Fotos/Videos filtern und vergrößern. Downloads sind einzeln, als Auswahl oder als ganzes Album (ZIP) möglich. Für HEIC/HEIF erzeugt der Server JPEG-Vorschauen; Videos werden bei Bedarf ebenfalls mit einer Vorschau versehen.
+
+## Für Gastgeber (Verwaltung)
+
+Die Verwaltung ist unter `/admin` erreichbar. Nach der Anmeldung stehen folgende Bereiche zur Verfügung:
+
+| Bereich | Funktionen |
+| --- | --- |
+| Alben | Suchen und sortieren, Anzahl Dateien, Speicherverbrauch, letzte Uploads, alarmierende Vorschauen, Gästelinks |
+| Album bearbeiten | Titel, Untertitel, Veranstaltungsdatum (`YYYY-MM-DD`), Farbe (`green`, `blue`, `rose`, `gold`), Titelbild, Albumpasswort |
+| Berechtigungen | Upload, Galerie und Download **getrennt** erlauben oder sperren |
+| Freigabe | Gästelink ohne Passwort aktivieren, Ablaufdatum setzen, QR-Code anzeigen |
+| Lebenszyklus | Album archivieren und wiederherstellen (kein endgültiges Löschen) |
+| Dateien | Einzelne Dateien in den Papierkorb verschieben und daraus wiederherstellen |
+| Pflege | Verwaiste Vorschaubilder entfernen, Speicherplatz anzeigen |
+| Einstellungen | Adminpasswort ändern, öffentliche Adresse & QR-Codes, Version prüfen, Diagnose, Sicherung & Pflege |
+
+### Album anlegen
+
+In der Verwaltung **Album anlegen** wählen und eine Adresse (Slug) vergeben. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit einem Kleinbuchstaben oder einer Ziffer, maximal 64 Zeichen. Jedes Album erhält:
+
+- einen eigenen Ordner unter `data/uploads/<Ordnername>/`,
+- ein eigenes Passwort (Werkzeug-Hash in `.events.json`),
+- eigene Rechte und eine eigene Revisionsnummer.
+
+Bereits vorhandene Ordner unter `uploads/` werden beim Start automatisch als **archivierte** Alben erkannt. Sie müssen vor der Wiederherstellung mit einem Albumpasswort versehen werden.
+
+### Gästelinks und QR-Codes
+
+- Der normale QR-Code (`/qr.png`) führt zur Albumübersicht.
+- Ein Gästelink wird mit `itsdangerous` signiert (`URLSafeTimedSerializer`, Salt `event-access-v1`) und ist maximal **365 Tage** gültig.
+- Jede Änderung an Passwort, Freigabe, Ablaufdatum oder Archivstatus erhöht die **Revision** und macht alte Links ungültig.
+- Ein Ablaufdatum (`share_expires`) deaktiviert den Link automatisch; die Verwaltung weist auf abgelaufene Freigaben hin.
+- QR-Codes für Alben mit aktiver Freigabe sind nur für angemeldete Gäste oder Administratoren sichtbar.
+
+## Zugriffsschutz und Dateiablage
+
+- Sitzungen laufen über den Cookie `foto_session` (12 Stunden, `SameSite=Lax`, Secure bei HTTPS).
+- Bei allen schreibenden Anfragen wird der `Origin` geprüft; Cross-Site-Anfragen werden mit 403 abgewiesen.
+- Hochgeladene Dateien werden umbenannt: `YYYYMMDD-HHMMSS-<Upload-ID>-<bereinigter Name><Endung>`.
+- Der Dateiinhalt wird anhand seiner Signatur geprüft und muss zu einem unterstützten Bild- oder Videoformat passen.
+- Symlinks im Datenordner werden abgelehnt; Verzeichnisse werden mit `umask 077` angelegt.
+- Pro Album gibt es `.thumbs/` für Vorschauen, `.pending/` für laufende Uploads, `.trash/` für gelöschte Dateien, `.meta.jsonl` für Gastenamen und optional `.cover.jpg` für das Titelbild.
+
+## Weiterführende Seiten
+
+- [Installation](https://github.com/ThomS263/foto_upload_offiziel/wiki/Installation)
+- [Betrieb & Wartung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Betrieb-%26-Wartung)
+- [Fehlerbehebung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Fehlerbehebung)
