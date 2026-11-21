@@ -7,7 +7,7 @@
 3. **Fotos auswählen** verwenden: Bilder und Videos aus der Mediathek oder direkt mit der Kamera aufnehmen. Mehrere Dateien sind möglich. Ein optionales Feld erfasst den Namen des Gastes; der Name wird in der Galerie und im ZIP als Ordnername verwendet.
 4. Nach Abschluss erscheinen die Dateien in der Galerie. Große Dateien werden in Blöcken gesendet; bei Abbruch genügt es, dieselbe Datei im selben Browser innerhalb von 24 Stunden erneut auszuwählen.
 
-In der Galerie lassen sich Dateien nach Dateiname oder Gast durchsuchen, nach Fotos/Videos filtern und vergrößern. Downloads sind einzeln, als Auswahl oder als ganzes Album (ZIP) möglich. Für HEIC/HEIF erzeugt der Server JPEG-Vorschauen; Videos werden bei Bedarf ebenfalls mit einer Vorschau versehen.
+In der Galerie lassen sich Dateien nach Dateiname oder Gast durchsuchen, nach Fotos/Videos filtern und als Kacheln, Zeitstrahl oder GPS-Kartenliste anzeigen. Die Diashow wechselt automatisch; die Großansicht zeigt Aufnahmedatum, Dateigröße und bei Videos die Laufzeit. Ein Kartenlink wird nur angeboten, wenn das Original GPS-Metadaten enthält. Downloads sind einzeln, als Auswahl oder als ganzes Album (ZIP) möglich.
 
 ## Für Gastgeber (Verwaltung)
 
