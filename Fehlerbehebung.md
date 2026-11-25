@@ -28,6 +28,6 @@ curl -fsS 'http://127.0.0.1:8080/health?ready=1'
 
 ## Weiterführende Seiten
 
-- [Installation](https://github.com/ThomS263/foto_upload_offiziel/wiki/Installation)
-- [Betrieb & Wartung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Betrieb-%26-Wartung)
-- [Fehlerbehebung](https://github.com/ThomS263/foto_upload_offiziell_androidapp/wiki/Fehlerbehebung)
+- [Installation](https://github.com/ThomS263/foto-upload/wiki/Installation)
+- [Betrieb & Wartung](https://github.com/ThomS263/foto-upload/wiki/Betrieb-%26-Wartung)
+- [Android-Fehlerbehebung](https://github.com/ThomS263/foto-upload-android/wiki/Fehlerbehebung)

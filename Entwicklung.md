@@ -101,6 +101,6 @@ Die Versionsnummer muss an drei Stellen übereinstimmen: `VERSION` in `admin.py`
 
 ## Weiterführende Seiten
 
-- [Foto-Upload-Server](https://github.com/ThomS263/foto_upload_offiziel/wiki/Home)
-- [Betrieb & Wartung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Betrieb-%26-Wartung)
-- [Entwicklung](https://github.com/ThomS263/foto_upload_offiziell_androidapp/wiki/Entwicklung)
+- [Foto-Upload-Server](https://github.com/ThomS263/foto-upload/wiki/Home)
+- [Betrieb & Wartung](https://github.com/ThomS263/foto-upload/wiki/Betrieb-%26-Wartung)
+- [Android-Entwicklung](https://github.com/ThomS263/foto-upload-android/wiki/Entwicklung)

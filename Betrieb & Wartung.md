@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"3.1.1"}
+# {"ok":true,"gallery":true,"version":"3.7.0"}
 ```
 
 Bei der Git-Installation zusätzlich:
@@ -104,6 +104,6 @@ Die Verwaltung zeigt außerdem den empfohlenen Update-Befehl und die aktuelle so
 
 ## Weiterführende Seiten
 
-- [Installation](https://github.com/ThomS263/foto_upload_offiziel/wiki/Installation)
-- [Bedienung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Bedienung)
-- [Fehlerbehebung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Fehlerbehebung)
+- [Installation](https://github.com/ThomS263/foto-upload/wiki/Installation)
+- [Bedienung](https://github.com/ThomS263/foto-upload/wiki/Bedienung)
+- [Fehlerbehebung](https://github.com/ThomS263/foto-upload/wiki/Fehlerbehebung)

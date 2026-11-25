@@ -53,6 +53,6 @@ Bereits vorhandene Ordner unter `uploads/` werden beim Start automatisch als **a
 
 ## Weiterführende Seiten
 
-- [Installation](https://github.com/ThomS263/foto_upload_offiziel/wiki/Installation)
-- [Betrieb & Wartung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Betrieb-%26-Wartung)
-- [Fehlerbehebung](https://github.com/ThomS263/foto_upload_offiziel/wiki/Fehlerbehebung)
+- [Installation](https://github.com/ThomS263/foto-upload/wiki/Installation)
+- [Betrieb & Wartung](https://github.com/ThomS263/foto-upload/wiki/Betrieb-%26-Wartung)
+- [Fehlerbehebung](https://github.com/ThomS263/foto-upload/wiki/Fehlerbehebung)
