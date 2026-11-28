@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"3.7.0"}
+# {"ok":true,"gallery":true,"version":"3.8.0"}
 ```
 
 Bei der Git-Installation zusätzlich:

@@ -7,6 +7,7 @@
 - [Fehlerbehebung](Fehlerbehebung)
 - [Entwicklung](Entwicklung)
 - [CasaOS-Store](CasaOS-Store-Einreichung)
+- [Sandbox & Home Assistant](Sandbox-%26-Home-Assistant)
 
 ---
 
