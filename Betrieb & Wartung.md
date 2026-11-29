@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"3.8.0"}
+# {"ok":true,"gallery":true,"version":"3.9.0"}
 ```
 
 Bei der Git-Installation zusätzlich:
@@ -77,6 +77,10 @@ Wurde `PHOTO_ADMIN_PASSWORD_HASH` extern gesetzt, muss derselbe Wert wieder gese
 | Abgelaufene Freigaben | Anzahl der Alben mit abgelaufenem Gästelink |
 
 Die Verwaltung zeigt außerdem den empfohlenen Update-Befehl und die aktuelle sowie die auf GitHub veröffentlichte Version.
+
+## Status-Token für Home Assistant
+
+Die detaillierten, nur lesbaren Betriebsdaten unter `/api/status` sind durch ein eigenes Status-Token geschützt. Das Token kann unter **Verwaltung → Diagnose → Token erneuern** sicher ersetzt werden. Danach funktioniert das alte Token sofort nicht mehr und das neue Token muss in Home Assistant hinterlegt werden. Das Adminpasswort wird dafür nicht verwendet.
 
 ## Grenzwerte
 

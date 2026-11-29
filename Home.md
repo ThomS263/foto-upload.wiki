@@ -3,7 +3,7 @@
 Foto-Upload sammelt Fotos und Videos einer Feier oder Reise auf dem **eigenen Server**. Gäste scannen einen QR-Code, öffnen ihr Album und laden die Originale direkt vom Handy hoch. Die Weboberfläche ist auf Deutsch. Die App läuft auf CasaOS und auf anderen Linux-Servern mit Docker.
 
 - Repository: <https://github.com/ThomS263/foto-upload>
-- Aktuelle Version: **3.8.0** (Image-Tag `ghcr.io/thoms263/foto-upload:3.8.0`)
+- Aktuelle Version: **3.9.0** (Image-Tag `ghcr.io/thoms263/foto-upload:3.9.0`)
 - [Sichere Live-Sandbox ausprobieren](https://thoms263.github.io/foto-upload/) – nur Beispieldaten, keine Uploads und keine Speicherung
 - Begleit-App: [Android-App](https://github.com/ThomS263/foto-upload-android)
 - Home Assistant: [Integration und Add-on](https://github.com/ThomS263/foto-upload-home-assistant)
@@ -39,7 +39,7 @@ Die [Live-Sandbox](https://thoms263.github.io/foto-upload/) zeigt Albumwahl, Upl
 
 ## Schnellstart (CasaOS)
 
-In der CasaOS-Oberfläche **App Store → Custom Install → Import** öffnen und die [YAML für 3.8.0](https://raw.githubusercontent.com/ThomS263/foto-upload/v3.8.0/Apps/FotoUpload/docker-compose.yml) einfügen. Bei `PHOTO_ADMIN_PASSWORD` ein eigenes Erstpasswort setzen, den Host-Port (`8080`) und den Datenpfad (`/DATA/AppData/foto-upload/data`) prüfen und installieren.
+In der CasaOS-Oberfläche **App Store → Custom Install → Import** öffnen und die [YAML für 3.9.0](https://raw.githubusercontent.com/ThomS263/foto-upload/v3.9.0/Apps/FotoUpload/docker-compose.yml) einfügen. Bei `PHOTO_ADMIN_PASSWORD` ein eigenes Erstpasswort setzen, den Host-Port (`8080`) und den Datenpfad (`/DATA/AppData/foto-upload/data`) prüfen und installieren.
 
 ## Weiterführende Seiten
 
