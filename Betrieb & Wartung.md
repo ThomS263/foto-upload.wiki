@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"4.0.1"}
+# {"ok":true,"gallery":true,"version":"4.1.0"}
 ```
 
 Bei der Git-Installation zusätzlich:
@@ -55,6 +55,12 @@ PHOTO_BACKUP_DIR=/backup
 - Bei jedem Backup-Download entsteht dort zusätzlich eine ZIP-Datei.
 - Unter **Sicherung & Pflege** kann eine **tägliche automatische Sicherung** aktiviert werden. Sie setzt `PHOTO_BACKUP_DIR` voraus.
 - Solange die App läuft, prüft ein Hintergrundthread jede Minute, ob eine Sicherung fällig ist. Status und letzter Fehler stehen in `.backup-status.json`.
+
+### Cloud-Sicherung mit rclone
+
+Version 4.1.0 kann Sicherungen über rclone zu Google Drive, OneDrive, Dropbox, S3, Nextcloud und weiteren Diensten übertragen. Auf einem Computer mit `rclone config` ein Remote einrichten, optional darüber ein `crypt`-Remote erstellen und anschließend die von `rclone config file` angezeigte `rclone.conf` unter **Verwaltung → Cloud-Sicherung** hochladen. Danach Remote und Zielordner wählen, die Verbindung testen und die tägliche Sicherung aktivieren.
+
+Die Zugangskonfiguration liegt nur als `/data/.rclone.conf` mit restriktiven Rechten vor und wird nicht in Backups aufgenommen. Foto-Upload führt keine frei eingegebenen Shell-Befehle aus. Für private Fotos wird ein `crypt`-Remote empfohlen. Cloud-Sicherungen ergänzen, aber ersetzen keine lokale Sicherung.
 - Jedes automatische ZIP wird vor dem Veröffentlichen mit `zipfile.testzip()` auf Integrität geprüft.
 
 ## Wiederherstellen

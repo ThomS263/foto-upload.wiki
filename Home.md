@@ -3,7 +3,7 @@
 Foto-Upload sammelt Fotos und Videos einer Feier oder Reise auf dem **eigenen Server**. Gäste scannen einen QR-Code, öffnen ihr Album und laden die Originale direkt vom Handy hoch. Die Weboberfläche ist auf Deutsch. Die App läuft auf CasaOS und auf anderen Linux-Servern mit Docker.
 
 - Repository: <https://github.com/ThomS263/foto-upload>
-- Aktuelle Version: **4.0.1** (Image-Tag `ghcr.io/thoms263/foto_upload_offiziel:4.0.1`)
+- Aktuelle Version: **4.1.0** (Image-Tag `ghcr.io/thoms263/foto_upload_offiziel:4.1.0`)
 - [Sichere Live-Sandbox ausprobieren](https://thoms263.github.io/foto-upload/) – nur Beispieldaten, keine Uploads und keine Speicherung
 - Begleit-App: [Android-App](https://github.com/ThomS263/foto-upload-android)
 - Home Assistant: [Integration und Add-on](https://github.com/ThomS263/foto-upload-home-assistant)
@@ -21,6 +21,7 @@ Foto-Upload sammelt Fotos und Videos einer Feier oder Reise auf dem **eigenen Se
 - Gästelinks mit Ablaufdatum, die über den signierten QR-Code ohne Passwort öffnen.
 - Papierkorb pro Album mit Wiederherstellung, Speicheranzeige, Diagnose und Bereinigung verwaister Vorschaubilder.
 - Sicherung als ZIP über die Verwaltung sowie optionale **tägliche automatische Sicherung** auf einen zweiten eingebundenen Speicher.
+- Optionale Cloud-Sicherung über rclone für Google Drive, OneDrive, Dropbox, S3, Nextcloud und viele weitere Anbieter; ein rclone-`crypt`-Remote ermöglicht Ende-zu-Ende-Verschlüsselung.
 
 ## Schnellstart (Docker Compose)
 
@@ -39,7 +40,7 @@ Die [Live-Sandbox](https://thoms263.github.io/foto-upload/) zeigt Albumwahl, Upl
 
 ## Schnellstart (CasaOS)
 
-In der CasaOS-Oberfläche **App Store → Custom Install → Import** öffnen und die [YAML für 4.0.1](https://raw.githubusercontent.com/ThomS263/foto-upload/v4.0.1/Apps/FotoUpload/docker-compose.yml) einfügen. Bei `PHOTO_ADMIN_PASSWORD` ein eigenes Erstpasswort setzen, den Host-Port (`8080`) und den Datenpfad (`/DATA/AppData/foto-upload/data`) prüfen und installieren.
+In der CasaOS-Oberfläche **App Store → Custom Install → Import** öffnen und die [YAML für 4.1.0](https://raw.githubusercontent.com/ThomS263/foto-upload/v4.1.0/Apps/FotoUpload/docker-compose.yml) einfügen. Bei `PHOTO_ADMIN_PASSWORD` ein eigenes Erstpasswort setzen, den Host-Port (`8080`) und den Datenpfad (`/DATA/AppData/foto-upload/data`) prüfen und installieren.
 
 ## Weiterführende Seiten
 

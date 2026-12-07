@@ -11,7 +11,7 @@ Es gibt vier Wege: CasaOS-Oberfläche, Git mit Docker Compose, fertige Release-A
 
 ## 1. CasaOS über die Oberfläche
 
-1. [CasaOS-Konfiguration für Foto-Upload 4.0.1](https://raw.githubusercontent.com/ThomS263/foto-upload/v4.0.1/Apps/FotoUpload/docker-compose.yml) im Browser öffnen und den **gesamten Text** kopieren.
+1. [CasaOS-Konfiguration für Foto-Upload 4.1.0](https://raw.githubusercontent.com/ThomS263/foto-upload/v4.1.0/Apps/FotoUpload/docker-compose.yml) im Browser öffnen und den **gesamten Text** kopieren.
 2. Im CasaOS-Dashboard **App Store → Custom Install** öffnen, oben rechts das **Import**-Symbol wählen, YAML einfügen und bestätigen.
 3. Unter **Umgebungsvariablen** bei `PHOTO_ADMIN_PASSWORD` ein eigenes Erstpasswort vergeben. Optional `PHOTO_PUBLIC_URL` für eine bestehende externe HTTPS-Adresse setzen. Host-Port ist `8080`, Datenordner `/DATA/AppData/foto-upload/data`.
 4. **Installieren** wählen. CasaOS lädt das Image passend zur Architektur (`amd64` oder `arm64`). Danach Kachel **Foto-Upload** → **Verwaltung** öffnen.
@@ -37,15 +37,15 @@ docker compose exec -T foto-upload cat /data/.initial-admin-password
 
 1. Architektur prüfen: `uname -m` → `x86_64` = **amd64**, `aarch64`/`arm64` = **arm64**.
 2. Archive und Import-YAML herunterladen:
-   - [AMD64](https://github.com/ThomS263/foto-upload/releases/download/v4.0.1/foto-upload-4.0.1-linux-amd64.tar.gz)
-   - [ARM64](https://github.com/ThomS263/foto-upload/releases/download/v4.0.1/foto-upload-4.0.1-linux-arm64.tar.gz)
-   - [Import-YAML für geladenes Image](https://github.com/ThomS263/foto-upload/releases/download/v4.0.1/foto-upload-casaos.yaml)
+   - [AMD64](https://github.com/ThomS263/foto-upload/releases/download/v4.1.0/foto-upload-4.1.0-linux-amd64.tar.gz)
+   - [ARM64](https://github.com/ThomS263/foto-upload/releases/download/v4.1.0/foto-upload-4.1.0-linux-arm64.tar.gz)
+   - [Import-YAML für geladenes Image](https://github.com/ThomS263/foto-upload/releases/download/v4.1.0/foto-upload-casaos.yaml)
 3. Image lokal laden:
 
 ```bash
-docker load --input foto-upload-4.0.1-linux-amd64.tar.gz
+docker load --input foto-upload-4.1.0-linux-amd64.tar.gz
 # oder
-docker load --input foto-upload-4.0.1-linux-arm64.tar.gz
+docker load --input foto-upload-4.1.0-linux-arm64.tar.gz
 ```
 
 4. In CasaOS die `foto-upload-casaos.yaml` per **Import** einfügen, Speicherpfad prüfen und installieren. Ohne Oberfläche:
@@ -55,7 +55,7 @@ docker compose -f foto-upload-casaos.yaml up -d --pull never --wait
 docker exec foto-upload cat /data/.initial-admin-password
 ```
 
-Die Datei `SHA256SUMS` im Release enthält die Prüfsummen, z. B. Prüfung mit `sha256sum foto-upload-4.0.1-linux-amd64.tar.gz`.
+Die Datei `SHA256SUMS` im Release enthält die Prüfsummen, z. B. Prüfung mit `sha256sum foto-upload-4.1.0-linux-amd64.tar.gz`.
 
 ## 4. Direkt mit Python
 

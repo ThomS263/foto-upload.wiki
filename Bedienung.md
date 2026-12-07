@@ -26,6 +26,8 @@ Die Verwaltung ist unter `/admin` erreichbar. Nach der Anmeldung stehen folgende
 
 Unter **Sicherung & Pflege** lassen sich verschlüsselte AES-256-Backups erstellen und vor einer Wiederherstellung gefahrlos als Vorschau prüfen. Die automatische Pflege entfernt nur Papierkorbdateien und eindeutig erkannte Upload-Zwischenstände, die älter als die eingestellten Fristen sind. Der Wert `0` deaktiviert die jeweilige automatische Löschung.
 
+Unter **Cloud-Sicherung** kann eine zuvor mit rclone erzeugte Konfiguration hochgeladen werden. Die Verwaltung erkennt die enthaltenen Remotes, bietet einen Verbindungstest und kann sofort oder täglich ein geprüftes ZIP-Backup übertragen.
+
 ### Album anlegen
 
 In der Verwaltung **Album anlegen** wählen und eine Adresse (Slug) vergeben. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit einem Kleinbuchstaben oder einer Ziffer, maximal 64 Zeichen. Jedes Album erhält:
