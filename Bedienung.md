@@ -21,8 +21,10 @@ Die Verwaltung ist unter `/admin` erreichbar. Nach der Anmeldung stehen folgende
 | Freigabe | Gästelink ohne Passwort aktivieren, Ablaufdatum setzen, QR-Code anzeigen |
 | Lebenszyklus | Album archivieren und wiederherstellen (kein endgültiges Löschen) |
 | Dateien | Einzelne Dateien in den Papierkorb verschieben und daraus wiederherstellen |
-| Pflege | Verwaiste Vorschaubilder entfernen, Speicherplatz anzeigen |
+| Pflege | Verwaiste Vorschaubilder entfernen, Speicherplatz anzeigen, Aufbewahrung für Papierkorb und abgebrochene Uploads festlegen |
 | Einstellungen | Adminpasswort ändern, öffentliche Adresse & QR-Codes, Version prüfen, Diagnose, Sicherung & Pflege |
+
+Unter **Sicherung & Pflege** lassen sich verschlüsselte AES-256-Backups erstellen und vor einer Wiederherstellung gefahrlos als Vorschau prüfen. Die automatische Pflege entfernt nur Papierkorbdateien und eindeutig erkannte Upload-Zwischenstände, die älter als die eingestellten Fristen sind. Der Wert `0` deaktiviert die jeweilige automatische Löschung.
 
 ### Album anlegen
 

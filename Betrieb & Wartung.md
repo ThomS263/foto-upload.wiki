@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"3.9.0"}
+# {"ok":true,"gallery":true,"version":"4.0.0"}
 ```
 
 Bei der Git-Installation zusätzlich:
@@ -34,13 +34,15 @@ docker compose ps
 
 ## Sicherung
 
-Über **Verwaltung → Sicherung & Pflege → Backup herunterladen** wird ein ZIP erzeugt. Enthalten sind:
+Über **Verwaltung → Sicherung & Pflege → Backup herunterladen** wird ein ZIP erzeugt. Für sensible Archive steht zusätzlich **Verschlüsseltes Backup** mit AES-256 und einem mindestens zwölf Zeichen langen Kennwort bereit. Enthalten sind:
 
 - Albumkatalog `.events.json`, Session-Secret `.secret`, Admin-Hash und optional die Erstpasswort-Datei,
 - Einstellungen `.backup-settings.json`, Gastenamen `.meta.jsonl`, Titelbilder, Papierkörbe,
 - alle Originale und Vorschaubilder.
 
 Das ZIP enthält auch Zugangsdaten und gehört auf einen **privaten** Speicher.
+
+Vor einer Wiederherstellung kann das Archiv in der Verwaltung geprüft werden. Die Vorschau entschlüsselt es nur in einen temporären Bereich, prüft ZIP-Integrität, Pfade, Größenlimits, Manifest und enthaltene Alben und verändert keine laufenden Daten. Das Kennwort wird weder gespeichert noch protokolliert.
 
 ### Zweite Kopie und automatische Sicherung
 
@@ -90,7 +92,8 @@ Die detaillierten, nur lesbaren Betriebsdaten unter `/api/status` sind durch ein
 | Freier Speicher beim Upload | mindestens 1 GB (`MIN_FREE_BYTES`) |
 | Upload-Blockgröße | 8 MiB (`CHUNK`) |
 | Maximale Blockanzahl | 512 |
-| Fortsetzen nach Abbruch | 24 Stunden, im selben Browser |
+| Fortsetzen nach Abbruch | Standard 24 Stunden, in der Verwaltung konfigurierbar |
+| Papierkorb | Standard 30 Tage, in der Verwaltung konfigurierbar |
 | Sitzungsdauer | 12 Stunden |
 | Anmeldung Album | 15 Versuche / 10 Minuten pro IP |
 | Anmeldung Verwaltung | 10 Versuche / 10 Minuten pro IP |
