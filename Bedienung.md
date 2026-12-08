@@ -20,13 +20,15 @@ Die Verwaltung ist unter `/admin` erreichbar. Nach der Anmeldung stehen folgende
 | Berechtigungen | Upload, Galerie und Download **getrennt** erlauben oder sperren |
 | Freigabe | Gästelink ohne Passwort aktivieren, Ablaufdatum setzen, QR-Code anzeigen |
 | Lebenszyklus | Album archivieren und wiederherstellen (kein endgültiges Löschen) |
-| Dateien | Einzelne Dateien in den Papierkorb verschieben und daraus wiederherstellen |
+| Dateien | Einzelne Dateien in den Papierkorb verschieben, wiederherstellen und mögliche Duplikate als Hinweis prüfen |
 | Pflege | Verwaiste Vorschaubilder entfernen, Speicherplatz anzeigen, Aufbewahrung für Papierkorb und abgebrochene Uploads festlegen |
 | Einstellungen | Adminpasswort ändern, öffentliche Adresse & QR-Codes, Version prüfen, Diagnose, Sicherung & Pflege |
 
 Unter **Sicherung & Pflege** lassen sich verschlüsselte AES-256-Backups erstellen und vor einer Wiederherstellung gefahrlos als Vorschau prüfen. Die automatische Pflege entfernt nur Papierkorbdateien und eindeutig erkannte Upload-Zwischenstände, die älter als die eingestellten Fristen sind. Der Wert `0` deaktiviert die jeweilige automatische Löschung.
 
 Unter **Cloud-Sicherung** kann eine zuvor mit rclone erzeugte Konfiguration hochgeladen werden. Die Verwaltung erkennt die enthaltenen Remotes, bietet einen Verbindungstest und kann sofort oder täglich ein geprüftes ZIP-Backup übertragen.
+
+Der **Albumexport** lädt Originale, Vorschaubilder, Titelbild, Gastenamen, Kommentare, Favoriten und die nicht geheimen Albumeinstellungen in einem ZIP. Die Duplikatprüfung vergleicht Größe und SHA-256-Inhalt, zeigt nur Treffergruppen an und löscht niemals automatisch Dateien.
 
 ### Album anlegen
 

@@ -4,7 +4,7 @@
 
 ```bash
 curl -fsS 'http://127.0.0.1:8080/health?ready=1'
-# {"ok":true,"gallery":true,"version":"4.1.0"}
+# {"ok":true,"gallery":true,"version":"4.2.0"}
 ```
 
 Bei der Git-Installation zusätzlich:
@@ -58,10 +58,16 @@ PHOTO_BACKUP_DIR=/backup
 
 ### Cloud-Sicherung mit rclone
 
-Version 4.1.0 kann Sicherungen über rclone zu Google Drive, OneDrive, Dropbox, S3, Nextcloud und weiteren Diensten übertragen. Auf einem Computer mit `rclone config` ein Remote einrichten, optional darüber ein `crypt`-Remote erstellen und anschließend die von `rclone config file` angezeigte `rclone.conf` unter **Verwaltung → Cloud-Sicherung** hochladen. Danach Remote und Zielordner wählen, die Verbindung testen und die tägliche Sicherung aktivieren.
+Version 4.2.0 kann Sicherungen über rclone zu Google Drive, OneDrive, Dropbox, S3, Nextcloud und weiteren Diensten übertragen. Auf einem Computer mit `rclone config` ein Remote einrichten, optional darüber ein `crypt`-Remote erstellen und anschließend die von `rclone config file` angezeigte `rclone.conf` unter **Verwaltung → Cloud-Sicherung** hochladen. Die Verwaltung erkennt ein `crypt`-Remote, prüft die Verbindung und verwaltet tägliche, wöchentliche und monatliche Aufbewahrung (Standard: 14/8/12).
+
+Vorhandene Cloud-Sicherungen können aufgelistet und zuerst als Vorschau auf Integrität, Pfade, Größe und Alben geprüft werden. Erst das genaue Bestätigungswort `WIEDERHERSTELLEN` startet den Vorgang. Davor entsteht eine lokale Rückrollsicherung; aktuelle Admin-, Sitzungs- und Cloud-Zugangsdaten werden nicht überschrieben.
 
 Die Zugangskonfiguration liegt nur als `/data/.rclone.conf` mit restriktiven Rechten vor und wird nicht in Backups aufgenommen. Foto-Upload führt keine frei eingegebenen Shell-Befehle aus. Für private Fotos wird ein `crypt`-Remote empfohlen. Cloud-Sicherungen ergänzen, aber ersetzen keine lokale Sicherung.
 - Jedes automatische ZIP wird vor dem Veröffentlichen mit `zipfile.testzip()` auf Integrität geprüft.
+
+### Benachrichtigungen
+
+Unter **Verwaltung → Benachrichtigungen** lassen sich Webhook/Home Assistant und SMTP getrennt oder gemeinsam konfigurieren. Meldungen werden bei fehlgeschlagenem Cloud-Backup, knappem Speicher und nach einer einstellbaren Zahl neuer Uploads gesendet. Zugangsdaten werden nicht über die Statusschnittstelle ausgegeben; nach Änderungen sollte **Test senden** ausgeführt werden.
 
 ## Wiederherstellen
 
